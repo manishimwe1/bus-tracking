@@ -4,8 +4,11 @@ import { useQuery } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
 import { Id } from "../../../../convex/_generated/dataModel";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { use, useMemo } from "react";
-import { ArrowLeft, Bus, MapPin, Clock, Navigation } from "lucide-react";
+import { ArrowLeft, Bus, MapPin, Clock } from "lucide-react";
+
+const Map = dynamic(() => import("../../components/Map"), { ssr: false });
 
 // Haversine distance in km
 function haversine(
@@ -127,66 +130,17 @@ export default function RoutePage({ params }: { params: Promise<{ id: string }> 
           )}
         </div>
 
-        {/* Map placeholder */}
-        <div
-          className="map-container map-container-full"
-          style={{
-            background: "#E8F5E9",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            flexDirection: "column",
-            gap: 8,
-            marginBottom: 16,
-            position: "relative",
-          }}
-        >
-          <div style={{
-            position: "absolute",
-            inset: 0,
-            background: "linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            flexDirection: "column",
-            gap: 8
-          }}>
-            <Navigation size={32} style={{ color: "var(--primary)", opacity: 0.5 }} />
-            <p style={{ fontSize: 13, color: "var(--text-muted)" }}>
-              Map requires Google Maps API key
-            </p>
-            <p style={{ fontSize: 11, color: "var(--text-muted)" }}>
-              Set NEXT_PUBLIC_GOOGLE_MAPS_KEY in .env.local
-            </p>
-          </div>
-
-          {/* Show bus markers as overlays */}
-          {busData.map((bus, i) => (
-            <div
-              key={bus.tripId}
-              style={{
-                position: "absolute",
-                top: `${30 + i * 50}px`,
-                left: "50%",
-                transform: "translateX(-50%)",
-                zIndex: 10,
-                background: "white",
-                padding: "6px 10px",
-                borderRadius: 8,
-                boxShadow: "var(--shadow-md)",
-                display: "flex",
-                alignItems: "center",
-                gap: 6,
-                fontSize: 12,
-              }}
-            >
-              <Bus size={14} style={{ color: "var(--primary)" }} />
-              <span style={{ fontWeight: 600 }}>{bus.bus?.plate}</span>
-              <span style={{ color: "var(--text-muted)" }}>
-                {bus.speed.toFixed(0)} km/h
-              </span>
-            </div>
-          ))}
+        {/* Map */}
+        <div className="map-container map-container-full" style={{ marginBottom: 16 }}>
+          <Map
+            busMarkers={busData.map((b) => ({
+              plate: b.bus?.plate || "Bus",
+              lat: b.lat,
+              lng: b.lng,
+              speed: b.speed,
+            }))}
+            stops={route.stops}
+          />
         </div>
 
         {/* Active buses */}
