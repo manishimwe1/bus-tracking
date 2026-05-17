@@ -106,6 +106,7 @@ export default function LoginPage() {
 
   return (
     <div
+      className="fade-in"
       style={{
         minHeight: "100dvh",
         display: "flex",
@@ -113,288 +114,251 @@ export default function LoginPage() {
         alignItems: "center",
         justifyContent: "center",
         padding: 24,
-        background: "linear-gradient(135deg, #F0FDF4 0%, #ECFDF5 50%, #F8FAFC 100%)",
       }}
     >
       <div style={{ textAlign: "center", marginBottom: 32 }}>
         <div
           style={{
-            width: 64,
-            height: 64,
-            borderRadius: 16,
+            width: 72,
+            height: 72,
+            borderRadius: 20,
             background: "var(--primary)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             margin: "0 auto 16px",
+            boxShadow: '0 0 25px var(--primary-glow)',
+            position: 'relative'
           }}
         >
-          <Bus size={32} color="white" />
+           <div className="pulse-dot" style={{ position: 'absolute', width: '100%', height: '100%', borderRadius: 'inherit', background: 'var(--primary)', opacity: 0.2 }} />
+          <Bus size={36} color="#020617" />
         </div>
-        <h1 style={{ fontSize: 24, fontWeight: 800 }}>SafariBus</h1>
-        <p style={{ color: "var(--text-muted)", fontSize: 14, marginTop: 4 }}>
-          {mode === "login" ? "Sign in to your account" : "Create a new account"}
+        <h1 style={{ fontFamily: 'var(--font-orbitron)', fontSize: 28, fontWeight: 800, letterSpacing: '1px' }}>
+          SAFARI<span className="text-primary">BUS</span>
+        </h1>
+        <p style={{ color: "var(--text-muted)", fontSize: 13, marginTop: 4, fontWeight: 700, letterSpacing: '0.5px' }}>
+          {mode === "login" ? "IDENTITY VERIFICATION REQUIRED" : "CREATE NEW NEURAL LINK"}
         </p>
       </div>
 
-      {/* Tab toggle */}
-      <div className="tab-nav" style={{ width: "100%", maxWidth: 360, marginBottom: 16 }}>
-        <button
-          className={`tab-btn ${mode === "login" ? "active" : ""}`}
-          onClick={() => switchMode("login")}
-          type="button"
-        >
-          <span style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: "center" }}>
-            <LogIn size={15} />
-            Sign In
-          </span>
-        </button>
-        <button
-          className={`tab-btn ${mode === "register" ? "active" : ""}`}
-          onClick={() => switchMode("register")}
-          type="button"
-        >
-          <span style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: "center" }}>
-            <UserPlus size={15} />
-            Register
-          </span>
-        </button>
-      </div>
-
-      <form
-        onSubmit={mode === "login" ? handleLogin : handleRegister}
-        className="card"
-        style={{ width: "100%", maxWidth: 360, padding: 24 }}
-      >
-        {error && (
-          <div
+      <div className="glass-card" style={{ width: "100%", maxWidth: 400, padding: 32, border: '1px solid var(--border)' }}>
+        {/* Tab toggle */}
+        <div style={{ display: "flex", gap: 8, marginBottom: 32, background: 'rgba(255,255,255,0.03)', padding: 4, borderRadius: '12px' }}>
+          <button
+            onClick={() => switchMode("login")}
             style={{
-              padding: "10px 14px",
-              borderRadius: "var(--radius-sm)",
-              background: "#FEF2F2",
-              color: "#DC2626",
-              fontSize: 13,
-              fontWeight: 500,
-              marginBottom: 16,
+              flex: 1,
+              padding: '10px',
+              borderRadius: '10px',
+              background: mode === "login" ? 'rgba(16, 185, 129, 0.15)' : 'transparent',
+              color: mode === "login" ? 'var(--primary)' : 'var(--text-muted)',
+              border: 'none',
+              fontWeight: 700,
+              fontSize: 12,
+              cursor: 'pointer',
+              transition: 'all 0.3s ease'
             }}
           >
-            {error}
-          </div>
-        )}
-
-        {success && (
-          <div
+            SIGN IN
+          </button>
+          <button
+            onClick={() => switchMode("register")}
             style={{
-              padding: "10px 14px",
-              borderRadius: "var(--radius-sm)",
-              background: "#ECFDF5",
-              color: "#059669",
-              fontSize: 13,
-              fontWeight: 500,
-              marginBottom: 16,
+              flex: 1,
+              padding: '10px',
+              borderRadius: '10px',
+              background: mode === "register" ? 'rgba(16, 185, 129, 0.15)' : 'transparent',
+              color: mode === "register" ? 'var(--primary)' : 'var(--text-muted)',
+              border: 'none',
+              fontWeight: 700,
+              fontSize: 12,
+              cursor: 'pointer',
+              transition: 'all 0.3s ease'
             }}
           >
-            {success}
-          </div>
-        )}
-
-        {/* Full Name — register only */}
-        {mode === "register" && (
-          <div style={{ marginBottom: 16 }}>
-            <label className="label">Full Name</label>
-            <div style={{ position: "relative" }}>
-              <User
-                size={18}
-                style={{
-                  position: "absolute",
-                  left: 14,
-                  top: "50%",
-                  transform: "translateY(-50%)",
-                  color: "var(--text-muted)",
-                }}
-              />
-              <input
-                type="text"
-                className="input"
-                placeholder="Enter your full name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                style={{ paddingLeft: 42 }}
-                autoComplete="name"
-              />
-            </div>
-          </div>
-        )}
-
-        {/* Username */}
-        <div style={{ marginBottom: 16 }}>
-          <label className="label">Username</label>
-          <div style={{ position: "relative" }}>
-            <User
-              size={18}
-              style={{
-                position: "absolute",
-                left: 14,
-                top: "50%",
-                transform: "translateY(-50%)",
-                color: "var(--text-muted)",
-              }}
-            />
-            <input
-              type="text"
-              className="input"
-              placeholder="Enter username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              style={{ paddingLeft: 42 }}
-              autoComplete="username"
-            />
-          </div>
+            REGISTER
+          </button>
         </div>
 
-        {/* Password */}
-        <div style={{ marginBottom: mode === "register" ? 16 : 24 }}>
-          <label className="label">Password</label>
-          <div style={{ position: "relative" }}>
-            <Lock
-              size={18}
+        <form onSubmit={mode === "login" ? handleLogin : handleRegister}>
+          {error && (
+            <div
               style={{
-                position: "absolute",
-                left: 14,
-                top: "50%",
-                transform: "translateY(-50%)",
-                color: "var(--text-muted)",
-              }}
-            />
-            <input
-              type={showPassword ? "text" : "password"}
-              className="input"
-              placeholder={mode === "register" ? "Min 6 characters" : "Enter password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              style={{ paddingLeft: 42, paddingRight: 42 }}
-              autoComplete={mode === "login" ? "current-password" : "new-password"}
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              style={{
-                position: "absolute",
-                right: 10,
-                top: "50%",
-                transform: "translateY(-50%)",
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-                padding: 4,
-                color: "var(--text-muted)",
+                padding: "12px 16px",
+                borderRadius: "12px",
+                background: "rgba(239, 68, 68, 0.1)",
+                color: "var(--danger)",
+                fontSize: 12,
+                fontWeight: 700,
+                marginBottom: 20,
+                border: '1px solid rgba(239, 68, 68, 0.2)'
               }}
             >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-            </button>
-          </div>
-        </div>
+              {error.toUpperCase()}
+            </div>
+          )}
 
-        {/* Role selector — register only */}
-        {mode === "register" && (
-          <div style={{ marginBottom: 24 }}>
-            <label className="label">Account Type</label>
-            <div style={{ display: "flex", gap: 8 }}>
+          {success && (
+            <div
+              style={{
+                padding: "12px 16px",
+                borderRadius: "12px",
+                background: "rgba(16, 185, 129, 0.1)",
+                color: "var(--primary)",
+                fontSize: 12,
+                fontWeight: 700,
+                marginBottom: 20,
+                border: '1px solid rgba(16, 185, 129, 0.2)'
+              }}
+            >
+              {success.toUpperCase()}
+            </div>
+          )}
+
+          {/* Registration fields */}
+          {mode === "register" && (
+            <div style={{ marginBottom: 20 }}>
+              <label style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 8, display: 'block', letterSpacing: '1px' }}>
+                FULL NAME
+              </label>
+              <div style={{ position: "relative" }}>
+                <User size={16} style={{ position: "absolute", left: 16, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
+                <input
+                  type="text"
+                  placeholder="John Doe"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  style={{
+                    width: '100%',
+                    background: 'rgba(255,255,255,0.02)',
+                    border: '1px solid var(--border)',
+                    borderRadius: '12px',
+                    padding: '12px 16px 12px 44px',
+                    color: 'var(--text)',
+                    fontSize: 14,
+                    outline: 'none'
+                  }}
+                />
+              </div>
+            </div>
+          )}
+
+          <div style={{ marginBottom: 20 }}>
+            <label style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 8, display: 'block', letterSpacing: '1px' }}>
+              ACCESS KEY (USERNAME)
+            </label>
+            <div style={{ position: "relative" }}>
+              <User size={16} style={{ position: "absolute", left: 16, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
+              <input
+                type="text"
+                placeholder="commander_7"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                style={{
+                  width: '100%',
+                  background: 'rgba(255,255,255,0.02)',
+                  border: '1px solid var(--border)',
+                  borderRadius: '12px',
+                  padding: '12px 16px 12px 44px',
+                  color: 'var(--text)',
+                  fontSize: 14,
+                  outline: 'none'
+                }}
+              />
+            </div>
+          </div>
+
+          <div style={{ marginBottom: mode === "register" ? 20 : 32 }}>
+            <label style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 8, display: 'block', letterSpacing: '1px' }}>
+              ENCRYPTION PASSWORD
+            </label>
+            <div style={{ position: "relative" }}>
+              <Lock size={16} style={{ position: "absolute", left: 16, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="********"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                style={{
+                  width: '100%',
+                  background: 'rgba(255,255,255,0.02)',
+                  border: '1px solid var(--border)',
+                  borderRadius: '12px',
+                  padding: '12px 44px',
+                  color: 'var(--text)',
+                  fontSize: 14,
+                  outline: 'none'
+                }}
+              />
               <button
                 type="button"
-                onClick={() => setRole("driver")}
-                className="btn"
-                style={{
-                  flex: 1,
-                  background: role === "driver" ? "var(--primary)" : "var(--bg)",
-                  color: role === "driver" ? "white" : "var(--text)",
-                  border: `1px solid ${role === "driver" ? "var(--primary)" : "var(--border)"}`,
-                  padding: "10px 12px",
-                  minHeight: 44,
-                }}
+                onClick={() => setShowPassword(!showPassword)}
+                style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)" }}
               >
-                🚌 Driver
-              </button>
-              <button
-                type="button"
-                onClick={() => setRole("admin")}
-                className="btn"
-                style={{
-                  flex: 1,
-                  background: role === "admin" ? "var(--primary)" : "var(--bg)",
-                  color: role === "admin" ? "white" : "var(--text)",
-                  border: `1px solid ${role === "admin" ? "var(--primary)" : "var(--border)"}`,
-                  padding: "10px 12px",
-                  minHeight: 44,
-                }}
-              >
-                ⚙️ Admin
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
             </div>
           </div>
-        )}
 
-        <button
-          type="submit"
-          className="btn btn-primary btn-block btn-large"
-          disabled={loading}
-        >
-          {loading
-            ? mode === "login"
-              ? "Signing in..."
-              : "Creating account..."
-            : mode === "login"
-              ? "Sign In"
-              : "Create Account"}
-        </button>
-
-        <div
-          style={{
-            marginTop: 16,
-            textAlign: "center",
-            fontSize: 13,
-            color: "var(--text-muted)",
-          }}
-        >
-          {mode === "login" ? (
-            <>
-              Don&apos;t have an account?{" "}
-              <button
-                type="button"
-                onClick={() => switchMode("register")}
-                style={{
-                  background: "none",
-                  border: "none",
-                  color: "var(--primary)",
-                  fontWeight: 600,
-                  cursor: "pointer",
-                  fontSize: 13,
-                }}
-              >
-                Register here
-              </button>
-            </>
-          ) : (
-            <>
-              Already have an account?{" "}
-              <button
-                type="button"
-                onClick={() => switchMode("login")}
-                style={{
-                  background: "none",
-                  border: "none",
-                  color: "var(--primary)",
-                  fontWeight: 600,
-                  cursor: "pointer",
-                  fontSize: 13,
-                }}
-              >
-                Sign in
-              </button>
-            </>
+          {mode === "register" && (
+            <div style={{ marginBottom: 32 }}>
+              <label style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 8, display: 'block', letterSpacing: '1px' }}>
+                NETWORK ROLE
+              </label>
+              <div style={{ display: "flex", gap: 10 }}>
+                <button
+                  type="button"
+                  onClick={() => setRole("driver")}
+                  style={{
+                    flex: 1,
+                    padding: '12px',
+                    borderRadius: '12px',
+                    background: role === "driver" ? 'var(--primary)' : 'rgba(255,255,255,0.03)',
+                    color: role === "driver" ? '#020617' : 'var(--text)',
+                    border: '1px solid var(--border)',
+                    fontWeight: 700,
+                    fontSize: 12,
+                    cursor: 'pointer'
+                  }}
+                >
+                  DRIVER
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRole("admin")}
+                  style={{
+                    flex: 1,
+                    padding: '12px',
+                    borderRadius: '12px',
+                    background: role === "admin" ? 'var(--primary)' : 'rgba(255,255,255,0.03)',
+                    color: role === "admin" ? '#020617' : 'var(--text)',
+                    border: '1px solid var(--border)',
+                    fontWeight: 700,
+                    fontSize: 12,
+                    cursor: 'pointer'
+                  }}
+                >
+                  ADMIN
+                </button>
+              </div>
+            </div>
           )}
-        </div>
-      </form>
+
+          <button
+            type="submit"
+            className="btn btn-primary"
+            style={{ width: '100%', height: 48, borderRadius: '12px', letterSpacing: '1px' }}
+            disabled={loading}
+          >
+            {loading ? "PROCESSING..." : mode === "login" ? "INITIALIZE SESSION" : "REGISTER NODE"}
+          </button>
+        </form>
+      </div>
+      
+      <p style={{ marginTop: 32, fontSize: 10, color: 'var(--text-muted)', fontWeight: 800, letterSpacing: '2px' }}>
+        &copy; 2026 SAFARIBUS NEURAL NETWORK
+      </p>
     </div>
   );
 }

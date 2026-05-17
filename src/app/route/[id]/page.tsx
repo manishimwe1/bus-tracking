@@ -6,7 +6,7 @@ import { Id } from "../../../../convex/_generated/dataModel";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { use, useMemo } from "react";
-import { ArrowLeft, Bus, MapPin, Clock } from "lucide-react";
+import { ArrowLeft, Bus, MapPin, Clock, Navigation, ShieldCheck, Activity } from "lucide-react";
 
 const Map = dynamic(() => import("../../components/Map"), { ssr: false });
 
@@ -39,7 +39,7 @@ function calculateETA(
   speedKmh: number
 ): number {
   const distance = haversine(busLat, busLng, stopLat, stopLng);
-  const avgSpeed = speedKmh > 0 ? speedKmh : 20; // Default 20 km/h for city buses in Kigali
+  const avgSpeed = speedKmh > 0 ? speedKmh : 20; 
   return Math.round((distance / avgSpeed) * 60);
 }
 
@@ -86,52 +86,54 @@ export default function RoutePage({ params }: { params: Promise<{ id: string }> 
   if (!route) {
     return (
       <div className="page">
-        <div className="skeleton" style={{ height: 300, marginBottom: 16 }} />
-        <div className="skeleton" style={{ height: 40, marginBottom: 12 }} />
-        <div className="skeleton" style={{ height: 200 }} />
+        <div className="skeleton" style={{ height: 300, borderRadius: '24px', marginBottom: 20 }} />
+        <div className="skeleton" style={{ height: 40, width: '60%', marginBottom: 12 }} />
+        <div className="skeleton" style={{ height: 200, borderRadius: '24px' }} />
       </div>
     );
   }
 
   return (
-    <>
+    <div className="fade-in">
       {/* Header */}
-      <header className="header">
+      <header className="header glass-header">
         <Link
           href="/"
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 6,
+            gap: 8,
             color: "var(--text)",
             textDecoration: "none",
-            fontWeight: 600,
+            fontWeight: 700,
+            fontSize: 13,
+            letterSpacing: '0.5px'
           }}
         >
-          <ArrowLeft size={20} />
-          Back
+          <ArrowLeft size={18} className="text-primary" />
+          TERMINAL
         </Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+           <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--primary)', boxShadow: '0 0 8px var(--primary)' }} />
+           <span style={{ fontSize: 10, fontWeight: 800, color: 'var(--text)', letterSpacing: '1px' }}>FEED ACTIVE</span>
+        </div>
       </header>
 
       <div className="page">
-        {/* Route name */}
-        <div style={{ marginBottom: 16 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-            <div
-              className="route-color-dot"
-              style={{ backgroundColor: route.color || "#3B82F6" }}
-            />
-            <h1 style={{ fontSize: 20, fontWeight: 800 }}>{route.name}</h1>
+        {/* Route Info */}
+        <div style={{ marginBottom: 24 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
+            <h1 style={{ fontFamily: 'var(--font-orbitron)', fontSize: 24, fontWeight: 800 }}>{route.name.toUpperCase()}</h1>
           </div>
           {route.description && (
-            <p style={{ color: "var(--text-muted)", fontSize: 14 }}>
+            <p style={{ color: "var(--text-muted)", fontSize: 14, fontWeight: 500 }}>
               {route.description}
             </p>
           )}
         </div>
 
-        {/* Map */}
-        <div className="map-container map-container-full" style={{ marginBottom: 16 }}>
+        {/* Map visualization */}
+        <div className="map-container map-container-full" style={{ marginBottom: 24, border: '1px solid var(--border)' }}>
           <Map
             busMarkers={busData.map((b) => ({
               plate: b.bus?.plate || "Bus",
@@ -143,39 +145,39 @@ export default function RoutePage({ params }: { params: Promise<{ id: string }> 
           />
         </div>
 
-        {/* Active buses */}
+        {/* Active Transmissions (Buses) */}
         {busData.length > 0 ? (
-          <div style={{ marginBottom: 20 }}>
-            <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 12 }}>
-              <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                <Bus size={18} />
-                Active Buses ({busData.length})
-              </span>
+          <div style={{ marginBottom: 32 }}>
+            <h2 style={{ fontSize: 12, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 16, letterSpacing: '1px' }}>
+              ACTIVE SHUTTLES
             </h2>
             {busData.map((bus) => (
-              <div key={bus.tripId} className="card" style={{ marginBottom: 10 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <Bus size={18} style={{ color: "var(--primary)" }} />
-                    <span style={{ fontWeight: 700, fontSize: 15 }}>
-                      {bus.bus?.plate}
-                    </span>
+              <div key={bus.tripId} className="glass-card" style={{ padding: '16px', marginBottom: 12, position: 'relative', overflow: 'hidden' }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    <div style={{ background: 'rgba(16, 185, 129, 0.1)', padding: 8, borderRadius: '10px' }}>
+                      <Bus size={18} className="text-primary" />
+                    </div>
+                    <div>
+                      <div style={{ fontWeight: 800, fontSize: 15, fontFamily: 'var(--font-orbitron)' }}>
+                        {bus.bus?.plate}
+                      </div>
+                      <div style={{ fontSize: 10, color: 'var(--text-muted)', fontWeight: 700 }}>{bus.bus?.model?.toUpperCase()}</div>
+                    </div>
                   </div>
-                  <span className="badge badge-active">
-                    <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#059669", display: "inline-block" }} />
-                    Live
-                  </span>
+                  <div className="badge badge-active">
+                    <span className="pulse-dot" style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--primary)", display: "inline-block" }} />
+                    SYNCHRONIZED
+                  </div>
                 </div>
 
                 {bus.nearestStop && (
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: 'rgba(255,255,255,0.03)', padding: '12px', borderRadius: '12px' }}>
                     <div>
-                      <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 2 }}>Next stop</div>
-                      <div style={{ fontWeight: 600, fontSize: 14 }}>
-                        <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                          <MapPin size={14} style={{ color: "var(--primary)" }} />
-                          {bus.nearestStop.name}
-                        </span>
+                      <div style={{ fontSize: 10, color: "var(--text-muted)", marginBottom: 4, fontWeight: 700 }}>VECTORS TO NEXT NODE</div>
+                      <div style={{ fontWeight: 600, fontSize: 14, display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <MapPin size={14} className="text-primary" />
+                        {bus.nearestStop.name}
                       </div>
                     </div>
                     <div className="eta-display">
@@ -184,34 +186,21 @@ export default function RoutePage({ params }: { params: Promise<{ id: string }> 
                     </div>
                   </div>
                 )}
-
-                {bus.lastUpdate && (
-                  <div style={{ fontSize: 11, color: "var(--text-muted)", marginTop: 8 }}>
-                    <Clock size={10} style={{ display: "inline", marginRight: 4 }} />
-                    Updated {Math.round((Date.now() - bus.lastUpdate) / 1000)}s ago
-                  </div>
-                )}
               </div>
             ))}
           </div>
         ) : (
-          <div className="card" style={{ textAlign: "center", padding: 24, marginBottom: 20 }}>
-            <Bus size={32} style={{ margin: "0 auto 8px", opacity: 0.3 }} />
-            <p style={{ fontWeight: 600, marginBottom: 4 }}>No active buses</p>
-            <p style={{ fontSize: 13, color: "var(--text-muted)" }}>
-              No buses are currently running on this route
-            </p>
+          <div className="glass-card" style={{ textAlign: "center", padding: 32, marginBottom: 32, border: '1px dashed var(--border)' }}>
+            <Activity size={32} style={{ margin: "0 auto 12px", color: 'var(--text-muted)', opacity: 0.3 }} />
+            <p style={{ fontWeight: 700, fontSize: 14, color: 'var(--text-muted)' }}>NO ACTIVE NEURAL LINKS</p>
           </div>
         )}
 
-        {/* Stops list */}
-        <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 12 }}>
-          <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <MapPin size={18} />
-            Route Stops
-          </span>
+        {/* Node Infrastructure (Stops) */}
+        <h2 style={{ fontSize: 12, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 16, letterSpacing: '1px' }}>
+          ROUTE INFRASTRUCTURE
         </h2>
-        <div className="card">
+        <div className="glass-card" style={{ padding: '8px 20px' }}>
           {route.stops
             .sort((a, b) => a.order - b.order)
             .map((stop, i) => {
@@ -228,28 +217,31 @@ export default function RoutePage({ params }: { params: Promise<{ id: string }> 
               }
 
               return (
-                <div key={i} className="stop-item">
+                <div key={i} style={{ display: 'flex', alignItems: 'stretch', gap: 20, padding: '16px 0' }}>
                   <div className="stop-timeline">
                     <div className={`stop-circle ${i === 0 ? "active" : ""}`} />
                     {!isLast && <div className="stop-line" />}
                   </div>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontWeight: 600, fontSize: 14 }}>{stop.name}</div>
-                    <div style={{ fontSize: 12, color: "var(--text-muted)" }}>
-                      Stop {stop.order}
+                  <div style={{ flex: 1, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 2 }}>{stop.name}</div>
+                      <div style={{ fontSize: 11, color: "var(--text-muted)", fontWeight: 700 }}>
+                        STOP NODE {stop.order.toString().padStart(2, '0')}
+                      </div>
                     </div>
+                    {eta !== null && eta > 0 && (
+                      <div style={{ textAlign: 'right' }}>
+                         <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--primary)', fontFamily: 'var(--font-orbitron)' }}>
+                           {eta}<span style={{ fontSize: 10, marginLeft: 2 }}>M</span>
+                         </div>
+                      </div>
+                    )}
                   </div>
-                  {eta !== null && eta > 0 && (
-                    <div className="eta-display" style={{ fontSize: 14 }}>
-                      <span className="eta-number" style={{ fontSize: 20 }}>{eta}</span>
-                      <span className="eta-unit" style={{ fontSize: 11 }}>min</span>
-                    </div>
-                  )}
                 </div>
               );
             })}
         </div>
       </div>
-    </>
+    </div>
   );
 }

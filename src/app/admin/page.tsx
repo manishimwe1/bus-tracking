@@ -65,7 +65,7 @@ export default function AdminPage() {
   if (isLoading || !user) {
     return (
       <div className="page page-wide" style={{ paddingTop: 40 }}>
-        <div className="skeleton" style={{ height: 300 }} />
+        <div className="skeleton" style={{ height: 300, borderRadius: '24px' }} />
       </div>
     );
   }
@@ -175,18 +175,18 @@ export default function AdminPage() {
   };
 
   const tabs: { id: Tab; label: string; icon: React.ReactNode }[] = [
-    { id: "overview", label: "Overview", icon: <Activity size={16} /> },
-    { id: "routes", label: "Routes", icon: <RouteIcon size={16} /> },
-    { id: "buses", label: "Buses", icon: <Bus size={16} /> },
-    { id: "drivers", label: "Drivers", icon: <Users size={16} /> },
+    { id: "overview", label: "OVERVIEW", icon: <Activity size={14} /> },
+    { id: "routes", label: "ROUTES", icon: <RouteIcon size={14} /> },
+    { id: "buses", label: "BUSES", icon: <Bus size={14} /> },
+    { id: "drivers", label: "DRIVERS", icon: <Users size={14} /> },
   ];
 
   return (
-    <>
-      <header className="header">
+    <div className="fade-in">
+      <header className="header glass-header">
         <div className="header-title">
-          <Settings size={20} className="header-logo" />
-          <span>Admin</span>
+          <Settings size={20} className="text-primary" />
+          <span>ADMINISTRATOR</span>
         </div>
         <button
           onClick={() => {
@@ -194,26 +194,40 @@ export default function AdminPage() {
             router.push("/login");
           }}
           className="btn btn-secondary"
-          style={{ padding: "8px 12px", minHeight: "auto", fontSize: 13 }}
+          style={{ padding: "6px 12px", minHeight: "36px", fontSize: 11, borderRadius: '10px' }}
         >
           <LogOut size={14} />
-          Logout
+          LOGOUT
         </button>
       </header>
 
       <div className="page page-wide">
         {/* Tab navigation */}
-        <div className="tab-nav" style={{ marginBottom: 20 }}>
+        <div style={{ display: "flex", background: 'rgba(255,255,255,0.03)', padding: 4, borderRadius: '14px', marginBottom: 28 }}>
           {tabs.map((tab) => (
             <button
               key={tab.id}
-              className={`tab-btn ${activeTab === tab.id ? "active" : ""}`}
               onClick={() => setActiveTab(tab.id)}
+              style={{
+                flex: 1,
+                padding: '10px 4px',
+                borderRadius: '12px',
+                background: activeTab === tab.id ? 'rgba(16, 185, 129, 0.15)' : 'transparent',
+                color: activeTab === tab.id ? 'var(--primary)' : 'var(--text-muted)',
+                border: 'none',
+                fontWeight: 800,
+                fontSize: 10,
+                letterSpacing: '0.5px',
+                cursor: 'pointer',
+                transition: 'all 0.3s ease',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 6
+              }}
             >
-              <span style={{ display: "flex", alignItems: "center", gap: 4, justifyContent: "center" }}>
-                {tab.icon}
-                {tab.label}
-              </span>
+              {tab.icon}
+              <span className="hidden-mobile">{tab.label}</span>
             </button>
           ))}
         </div>
@@ -221,67 +235,80 @@ export default function AdminPage() {
         {/* Overview Tab */}
         {activeTab === "overview" && (
           <>
-            <div className="grid-2" style={{ marginBottom: 20 }}>
-              <div className="stat-card">
-                <div className="stat-value" style={{ color: "var(--primary)" }}>
-                  {activeTrips?.length || 0}
+            <div style={{ display: "grid", gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 16, marginBottom: 32 }}>
+              <div className="glass-card" style={{ padding: 20, textAlign: 'center' }}>
+                <div style={{ fontSize: 32, fontWeight: 800, color: "var(--primary)", fontFamily: 'var(--font-orbitron)' }}>
+                  {(activeTrips?.length || 0).toString().padStart(2, '0')}
                 </div>
-                <div className="stat-label">Active Trips</div>
+                <div style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginTop: 4 }}>ACTIVE DATA-LINKS</div>
               </div>
-              <div className="stat-card">
-                <div className="stat-value">{buses?.length || 0}</div>
-                <div className="stat-label">Total Buses</div>
+              <div className="glass-card" style={{ padding: 20, textAlign: 'center' }}>
+                <div style={{ fontSize: 32, fontWeight: 800, color: "var(--accent)", fontFamily: 'var(--font-orbitron)' }}>
+                  {(buses?.length || 0).toString().padStart(2, '0')}
+                </div>
+                <div style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginTop: 4 }}>TOTAL SHUTTLES</div>
               </div>
-              <div className="stat-card">
-                <div className="stat-value">{routes?.length || 0}</div>
-                <div className="stat-label">Routes</div>
+              <div className="glass-card" style={{ padding: 20, textAlign: 'center' }}>
+                <div style={{ fontSize: 32, fontWeight: 800, color: "var(--text)", fontFamily: 'var(--font-orbitron)' }}>
+                   {(routes?.length || 0).toString().padStart(2, '0')}
+                </div>
+                <div style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginTop: 4 }}>ROUTES</div>
               </div>
-              <div className="stat-card">
-                <div className="stat-value">{drivers?.length || 0}</div>
-                <div className="stat-label">Drivers</div>
+              <div className="glass-card" style={{ padding: 20, textAlign: 'center' }}>
+                <div style={{ fontSize: 32, fontWeight: 800, color: "var(--text)", fontFamily: 'var(--font-orbitron)' }}>
+                   {(drivers?.length || 0).toString().padStart(2, '0')}
+                </div>
+                <div style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginTop: 4 }}>DRIVERS</div>
               </div>
             </div>
 
             {/* Seed button */}
             <button
               onClick={handleSeed}
-              className="btn btn-secondary btn-block"
-              style={{ marginBottom: 20 }}
+              className="btn btn-secondary"
+              style={{ width: '100%', marginBottom: 32, borderStyle: 'dashed', background: 'rgba(255,255,255,0.02)' }}
             >
-              🌱 Seed Demo Data
+              🌱 SYNC DEMO DATA REPOSITORY
             </button>
 
             {/* Active trips */}
-            <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 12 }}>
-              Live Activity
-            </h3>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+               <h3 style={{ fontSize: 12, fontWeight: 800, color: 'var(--text-muted)', letterSpacing: '1px' }}>
+                 NEURAL ACTIVITY FEED
+               </h3>
+               <div className="badge badge-active">LIVE</div>
+            </div>
+            
             {activeTrips && activeTrips.length > 0 ? (
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {activeTrips.map((trip) => (
-                  <div key={trip._id} className="card">
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div key={trip._id} className="glass-card" style={{ padding: 16 }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                       <div>
-                        <div style={{ fontWeight: 600, fontSize: 15 }}>
-                          🚌 {trip.bus?.plate}
+                        <div style={{ fontWeight: 800, fontSize: 15, fontFamily: 'var(--font-orbitron)', display: 'flex', alignItems: 'center', gap: 10 }}>
+                          <Bus size={16} className="text-primary" />
+                          {trip.bus?.plate}
                         </div>
-                        <div style={{ fontSize: 13, color: "var(--text-muted)" }}>
-                          {trip.route?.name} • Driver: {trip.driver?.name}
+                        <div style={{ fontSize: 11, color: "var(--text-muted)", fontWeight: 700, marginTop: 4 }}>
+                          {trip.route?.name?.toUpperCase()} • {trip.driver?.name?.toUpperCase()}
                         </div>
                       </div>
-                      <span className="badge badge-active">Active</span>
+                      {trip.lastLat && (
+                        <div style={{ textAlign: 'right' }}>
+                           <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--primary)', fontFamily: 'var(--font-orbitron)' }}>
+                             {trip.lastSpeed?.toFixed(0) || 0}<span style={{ fontSize: 9, marginLeft: 2 }}>KM/H</span>
+                           </div>
+                           <div style={{ fontSize: 9, color: 'var(--text-muted)', fontWeight: 700 }}>VELOCITY</div>
+                        </div>
+                      )}
                     </div>
-                    {trip.lastLat && (
-                      <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 6 }}>
-                        📍 {trip.lastLat.toFixed(4)}, {trip.lastLng?.toFixed(4)} •{" "}
-                        {trip.lastSpeed?.toFixed(0) || 0} km/h
-                      </div>
-                    )}
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="empty-state">
-                <p>No active trips right now</p>
+              <div className="glass-card" style={{ textAlign: 'center', padding: 40, border: '1px dashed var(--border)' }}>
+                <Activity size={32} style={{ color: 'var(--text-muted)', opacity: 0.3, marginBottom: 12 }} />
+                <p style={{ fontWeight: 800, fontSize: 12, color: 'var(--text-muted)' }}>STREAMING IDLE</p>
               </div>
             )}
           </>
@@ -290,40 +317,40 @@ export default function AdminPage() {
         {/* Routes Tab */}
         {activeTab === "routes" && (
           <>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-              <h3 style={{ fontSize: 16, fontWeight: 700 }}>Routes</h3>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
+              <h3 style={{ fontSize: 12, fontWeight: 800, color: 'var(--text-muted)', letterSpacing: '1px' }}>MANAGED CORRIDORS</h3>
               <button
                 className="btn btn-primary"
-                style={{ padding: "8px 16px", minHeight: "auto" }}
+                style={{ padding: "6px 14px", minHeight: "36px", fontSize: 11, borderRadius: '10px' }}
                 onClick={() => setShowModal("route")}
               >
-                <Plus size={16} /> Add Route
+                <Plus size={14} /> NEW ROUTE
               </button>
             </div>
 
             {routes && routes.length > 0 ? (
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {routes.map((route) => (
-                  <div key={route._id} className="card">
+                  <div key={route._id} className="glass-card" style={{ padding: 20 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                       <div>
-                        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 6 }}>
                           <div
                             className="route-color-dot"
-                            style={{ backgroundColor: route.color || "#3B82F6" }}
+                            style={{ backgroundColor: route.color || "var(--primary)", boxShadow: `0 0 10px ${route.color || "var(--primary)"}` }}
                           />
-                          <span style={{ fontWeight: 600 }}>{route.name}</span>
+                          <span style={{ fontWeight: 800, letterSpacing: '0.5px' }}>{route.name.toUpperCase()}</span>
                         </div>
-                        <div style={{ fontSize: 13, color: "var(--text-muted)" }}>
-                          {route.stops.length} stops • {route.isActive ? "Active" : "Inactive"}
+                        <div style={{ fontSize: 11, color: "var(--text-muted)", fontWeight: 700 }}>
+                          {route.stops.length} NODES • {route.isActive ? "ONLINE" : "OFFLINE"}
                         </div>
-                        <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 4 }}>
+                        <div style={{ fontSize: 10, color: "var(--text-muted)", marginTop: 8, background: 'rgba(255,255,255,0.02)', padding: '6px 10px', borderRadius: '8px', border: '1px solid var(--border)' }}>
                           {route.stops.map((s) => s.name).join(" → ")}
                         </div>
                       </div>
                       <button
                         onClick={() => removeRoute({ id: route._id })}
-                        style={{ background: "none", border: "none", cursor: "pointer", color: "var(--danger)", padding: 4 }}
+                        style={{ background: 'rgba(239, 68, 68, 0.1)', border: "none", cursor: "pointer", color: "var(--danger)", padding: 8, borderRadius: '10px' }}
                       >
                         <Trash2 size={16} />
                       </button>
@@ -332,48 +359,56 @@ export default function AdminPage() {
                 ))}
               </div>
             ) : (
-              <div className="empty-state">
-                <RouteIcon size={48} style={{ margin: "0 auto 12px", opacity: 0.3 }} />
-                <p>No routes yet. Create one to get started.</p>
+              <div className="glass-card" style={{ textAlign: "center", padding: 40, border: '1px dashed var(--border)' }}>
+                <RouteIcon size={32} style={{ color: 'var(--text-muted)', opacity: 0.3, marginBottom: 12 }} />
+                <p style={{ fontWeight: 800, fontSize: 12, color: 'var(--text-muted)' }}>NO CORRIDORS MAPPED</p>
               </div>
             )}
           </>
         )}
 
         {/* Buses Tab */}
-        {activeTab === "buses" && (
+        {activeTab === "buses" && ( activeTab === "buses" && (
           <>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-              <h3 style={{ fontSize: 16, fontWeight: 700 }}>Buses</h3>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
+              <h3 style={{ fontSize: 12, fontWeight: 800, color: 'var(--text-muted)', letterSpacing: '1px' }}>HARDWARE INVENTORY</h3>
               <button
                 className="btn btn-primary"
-                style={{ padding: "8px 16px", minHeight: "auto" }}
+                style={{ padding: "6px 14px", minHeight: "36px", fontSize: 11, borderRadius: '10px' }}
                 onClick={() => setShowModal("bus")}
               >
-                <Plus size={16} /> Add Bus
+                <Plus size={14} /> REGISTER BUS
               </button>
             </div>
 
             {buses && buses.length > 0 ? (
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {buses.map((bus) => (
-                  <div key={bus._id} className="card">
+                  <div key={bus._id} className="glass-card" style={{ padding: 20 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                       <div>
-                        <div style={{ fontWeight: 600, fontSize: 15 }}>
+                        <div style={{ fontWeight: 800, fontSize: 16, fontFamily: 'var(--font-orbitron)' }}>
                           {bus.plate}
                         </div>
-                        <div style={{ fontSize: 13, color: "var(--text-muted)" }}>
-                          {bus.model || "—"} • Seats: {bus.capacity || "—"}
+                        <div style={{ fontSize: 11, color: "var(--text-muted)", fontWeight: 700, marginTop: 4 }}>
+                          {bus.model?.toUpperCase() || "—"} • CAPACITY: {bus.capacity || "—"}
                         </div>
                       </div>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        <span className={`badge ${bus.status === "active" ? "badge-active" : bus.status === "maintenance" ? "badge-danger" : "badge-idle"}`}>
-                          {bus.status}
+                      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                        <span style={{ 
+                          fontSize: 9, 
+                          fontWeight: 800, 
+                          padding: '4px 10px', 
+                          borderRadius: '20px', 
+                          background: bus.status === "active" ? 'rgba(16, 185, 129, 0.1)' : 'rgba(255, 255, 255, 0.05)',
+                          color: bus.status === "active" ? 'var(--primary)' : 'var(--text-muted)',
+                          border: `1px solid ${bus.status === "active" ? 'rgba(16, 185, 129, 0.2)' : 'var(--border)'}`,
+                        }}>
+                          {bus.status.toUpperCase()}
                         </span>
                         <button
                           onClick={() => removeBus({ id: bus._id })}
-                          style={{ background: "none", border: "none", cursor: "pointer", color: "var(--danger)", padding: 4 }}
+                          style={{ background: 'rgba(239, 68, 68, 0.1)', border: "none", cursor: "pointer", color: "var(--danger)", padding: 8, borderRadius: '10px' }}
                         >
                           <Trash2 size={16} />
                         </button>
@@ -383,50 +418,58 @@ export default function AdminPage() {
                 ))}
               </div>
             ) : (
-              <div className="empty-state">
-                <Bus size={48} style={{ margin: "0 auto 12px", opacity: 0.3 }} />
-                <p>No buses registered</p>
+              <div className="glass-card" style={{ textAlign: 'center', padding: 40, border: '1px dashed var(--border)' }}>
+                <Bus size={32} style={{ color: 'var(--text-muted)', opacity: 0.3, marginBottom: 12 }} />
+                <p style={{ fontWeight: 800, fontSize: 12, color: 'var(--text-muted)' }}>INVENTORY EMPTY</p>
               </div>
             )}
           </>
-        )}
+        ))}
 
         {/* Drivers Tab */}
         {activeTab === "drivers" && (
           <>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-              <h3 style={{ fontSize: 16, fontWeight: 700 }}>Drivers</h3>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
+              <h3 style={{ fontSize: 12, fontWeight: 800, color: 'var(--text-muted)', letterSpacing: '1px' }}>PERSONNEL ROSTER</h3>
               <button
                 className="btn btn-primary"
-                style={{ padding: "8px 16px", minHeight: "auto" }}
+                style={{ padding: "6px 14px", minHeight: "36px", fontSize: 11, borderRadius: '10px' }}
                 onClick={() => setShowModal("driver")}
               >
-                <Plus size={16} /> Add Driver
+                <Plus size={14} /> ADD PERSONNEL
               </button>
             </div>
 
             {users && users.length > 0 ? (
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {users.map((u) => (
-                  <div key={u.id} className="card">
+                  <div key={u.id} className="glass-card" style={{ padding: 20 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                       <div>
-                        <div style={{ fontWeight: 600 }}>{u.name}</div>
-                        <div style={{ fontSize: 13, color: "var(--text-muted)" }}>
-                          @{u.username}
+                        <div style={{ fontWeight: 800 }}>{u.name.toUpperCase()}</div>
+                        <div style={{ fontSize: 11, color: "var(--text-muted)", fontWeight: 700, marginTop: 4 }}>
+                          ID: {u.username.toUpperCase()}
                         </div>
                       </div>
-                      <span className={`badge ${u.role === "admin" ? "badge-active" : "badge-idle"}`}>
-                        {u.role}
+                      <span style={{ 
+                        fontSize: 9, 
+                        fontWeight: 800, 
+                        padding: '4px 10px', 
+                        borderRadius: '20px', 
+                        background: u.role === "admin" ? 'rgba(6, 182, 212, 0.1)' : 'rgba(255, 255, 255, 0.05)',
+                        color: u.role === "admin" ? 'var(--accent)' : 'var(--text)',
+                        border: `1px solid ${u.role === "admin" ? 'rgba(6, 182, 212, 0.2)' : 'var(--border)'}`,
+                      }}>
+                        {u.role.toUpperCase()}
                       </span>
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="empty-state">
-                <Users size={48} style={{ margin: "0 auto 12px", opacity: 0.3 }} />
-                <p>No users yet</p>
+              <div className="glass-card" style={{ textAlign: 'center', padding: 40, border: '1px dashed var(--border)' }}>
+                <Users size={32} style={{ color: 'var(--text-muted)', opacity: 0.3, marginBottom: 12 }} />
+                <p style={{ fontWeight: 800, fontSize: 12, color: 'var(--text-muted)' }}>ROSTER VACANT</p>
               </div>
             )}
           </>
@@ -435,92 +478,97 @@ export default function AdminPage() {
 
       {/* Modals */}
       {showModal && (
-        <div className="modal-overlay" onClick={() => setShowModal(null)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-overlay fade-in" onClick={() => setShowModal(null)} style={{ background: 'rgba(2, 6, 23, 0.8)', backdropFilter: 'blur(8px)' }}>
+          <div className="glass-card modal" onClick={(e) => e.stopPropagation()} style={{ padding: 32, maxWidth: 500, border: '1px solid var(--border)' }}>
             {/* Route Modal */}
             {showModal === "route" && (
               <>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-                  <h3 className="modal-title" style={{ margin: 0 }}>Add Route</h3>
-                  <button onClick={() => setShowModal(null)} style={{ background: "none", border: "none", cursor: "pointer" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
+                  <h3 style={{ fontFamily: 'var(--font-orbitron)', fontSize: 18, fontWeight: 800, margin: 0 }}>NEW CORRIDOR</h3>
+                  <button onClick={() => setShowModal(null)} style={{ background: "none", border: "none", cursor: "pointer", color: 'var(--text-muted)' }}>
                     <X size={20} />
                   </button>
                 </div>
 
-                <div style={{ marginBottom: 12 }}>
-                  <label className="label">Route Name</label>
+                <div style={{ marginBottom: 16 }}>
+                  <label style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>ROUTE NAME</label>
                   <input
                     className="input"
-                    placeholder="e.g., CBD - Remera"
+                    style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '12px', padding: '12px' }}
+                    placeholder="e.g., CBD - REMERA"
                     value={routeForm.name}
                     onChange={(e) => setRouteForm({ ...routeForm, name: e.target.value })}
                   />
                 </div>
 
-                <div style={{ marginBottom: 12 }}>
-                  <label className="label">Description</label>
+                <div style={{ marginBottom: 16 }}>
+                  <label style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>DESCRIPTION</label>
                   <input
                     className="input"
-                    placeholder="Optional description"
+                    style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '12px', padding: '12px' }}
+                    placeholder="Optional details"
                     value={routeForm.description}
                     onChange={(e) => setRouteForm({ ...routeForm, description: e.target.value })}
                   />
                 </div>
 
-                <div style={{ marginBottom: 12 }}>
-                  <label className="label">Color</label>
+                <div style={{ marginBottom: 20 }}>
+                  <label style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>THEME COLOR</label>
                   <input
                     type="color"
                     value={routeForm.color}
                     onChange={(e) => setRouteForm({ ...routeForm, color: e.target.value })}
-                    style={{ width: 48, height: 40, border: "none", cursor: "pointer" }}
+                    style={{ width: '100%', height: 40, border: "none", cursor: "pointer", background: 'none' }}
                   />
                 </div>
 
-                <div style={{ marginBottom: 12 }}>
-                  <label className="label">Stops</label>
-                  {routeForm.stops.map((stop, i) => (
-                    <div key={i} style={{ display: "flex", gap: 6, marginBottom: 8, alignItems: "center" }}>
-                      <input
-                        className="input"
-                        placeholder="Stop name"
-                        value={stop.name}
-                        onChange={(e) => updateStop(i, "name", e.target.value)}
-                        style={{ flex: 2 }}
-                      />
-                      <input
-                        className="input"
-                        placeholder="Lat"
-                        value={stop.lat}
-                        onChange={(e) => updateStop(i, "lat", e.target.value)}
-                        style={{ flex: 1 }}
-                      />
-                      <input
-                        className="input"
-                        placeholder="Lng"
-                        value={stop.lng}
-                        onChange={(e) => updateStop(i, "lng", e.target.value)}
-                        style={{ flex: 1 }}
-                      />
-                      <button
-                        onClick={() => removeStop(i)}
-                        style={{ background: "none", border: "none", cursor: "pointer", color: "var(--danger)", padding: 4 }}
+                <div style={{ marginBottom: 24 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+                     <label style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)' }}>NODAL POINTS</label>
+                     <button
+                        onClick={addStopField}
+                        style={{ background: 'none', border: 'none', color: 'var(--primary)', fontSize: 11, fontWeight: 800, cursor: 'pointer' }}
                       >
-                        <X size={16} />
+                        + ADD NODE
                       </button>
-                    </div>
-                  ))}
-                  <button
-                    onClick={addStopField}
-                    className="btn btn-secondary"
-                    style={{ padding: "6px 12px", minHeight: "auto", fontSize: 13 }}
-                  >
-                    <Plus size={14} /> Add Stop
-                  </button>
+                  </div>
+                  <div style={{ maxHeight: '200px', overflowY: 'auto', paddingRight: 4 }}>
+                    {routeForm.stops.map((stop, i) => (
+                      <div key={i} style={{ display: "flex", gap: 8, marginBottom: 10, alignItems: "center" }}>
+                        <input
+                          className="input"
+                          placeholder="Node name"
+                          value={stop.name}
+                          onChange={(e) => updateStop(i, "name", e.target.value)}
+                          style={{ flex: 2, background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '10px', fontSize: 13, padding: '10px' }}
+                        />
+                        <input
+                          className="input"
+                          placeholder="Lat"
+                          value={stop.lat}
+                          onChange={(e) => updateStop(i, "lat", e.target.value)}
+                          style={{ flex: 1, background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '10px', fontSize: 11, padding: '10px' }}
+                        />
+                        <input
+                          className="input"
+                          placeholder="Lng"
+                          value={stop.lng}
+                          onChange={(e) => updateStop(i, "lng", e.target.value)}
+                          style={{ flex: 1, background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '10px', fontSize: 11, padding: '10px' }}
+                        />
+                        <button
+                          onClick={() => removeStop(i)}
+                          style={{ background: "none", border: "none", cursor: "pointer", color: "var(--danger)" }}
+                        >
+                          <X size={16} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
-                <button onClick={handleCreateRoute} className="btn btn-primary btn-block" style={{ marginTop: 16 }}>
-                  Create Route
+                <button onClick={handleCreateRoute} className="btn btn-primary" style={{ width: '100%', borderRadius: '12px' }}>
+                  INITIALIZE CORRIDOR
                 </button>
               </>
             )}
@@ -528,46 +576,49 @@ export default function AdminPage() {
             {/* Bus Modal */}
             {showModal === "bus" && (
               <>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-                  <h3 className="modal-title" style={{ margin: 0 }}>Add Bus</h3>
-                  <button onClick={() => setShowModal(null)} style={{ background: "none", border: "none", cursor: "pointer" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
+                  <h3 style={{ fontFamily: 'var(--font-orbitron)', fontSize: 18, fontWeight: 800, margin: 0 }}>HARDWARE REGISTRATION</h3>
+                  <button onClick={() => setShowModal(null)} style={{ background: "none", border: "none", cursor: "pointer", color: 'var(--text-muted)' }}>
                     <X size={20} />
                   </button>
                 </div>
 
-                <div style={{ marginBottom: 12 }}>
-                  <label className="label">Plate Number</label>
+                <div style={{ marginBottom: 16 }}>
+                  <label style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>PLATE ID</label>
                   <input
                     className="input"
+                    style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '12px', padding: '12px' }}
                     placeholder="e.g., RAD 001A"
                     value={busForm.plate}
                     onChange={(e) => setBusForm({ ...busForm, plate: e.target.value })}
                   />
                 </div>
 
-                <div style={{ marginBottom: 12 }}>
-                  <label className="label">Model</label>
+                <div style={{ marginBottom: 16 }}>
+                  <label style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>HARDWARE MODEL</label>
                   <input
                     className="input"
-                    placeholder="e.g., Toyota Coaster"
+                    style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '12px', padding: '12px' }}
+                    placeholder="e.g., TOYOTA COASTER"
                     value={busForm.model}
                     onChange={(e) => setBusForm({ ...busForm, model: e.target.value })}
                   />
                 </div>
 
-                <div style={{ marginBottom: 12 }}>
-                  <label className="label">Capacity (seats)</label>
+                <div style={{ marginBottom: 24 }}>
+                  <label style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>UNIT CAPACITY</label>
                   <input
                     className="input"
-                    type="number"
+                                        type="number"
+                    style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '12px', padding: '12px' }}
                     placeholder="e.g., 30"
                     value={busForm.capacity}
                     onChange={(e) => setBusForm({ ...busForm, capacity: e.target.value })}
                   />
                 </div>
 
-                <button onClick={handleCreateBus} className="btn btn-primary btn-block" style={{ marginTop: 16 }}>
-                  Add Bus
+                <button onClick={handleCreateBus} className="btn btn-primary" style={{ width: '100%', borderRadius: '12px' }}>
+                  DEPLOY UNIT
                 </button>
               </>
             )}
@@ -575,52 +626,55 @@ export default function AdminPage() {
             {/* Driver Modal */}
             {showModal === "driver" && (
               <>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-                  <h3 className="modal-title" style={{ margin: 0 }}>Add Driver</h3>
-                  <button onClick={() => setShowModal(null)} style={{ background: "none", border: "none", cursor: "pointer" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
+                  <h3 style={{ fontFamily: 'var(--font-orbitron)', fontSize: 18, fontWeight: 800, margin: 0 }}>PERSONNEL ENROLLMENT</h3>
+                  <button onClick={() => setShowModal(null)} style={{ background: "none", border: "none", cursor: "pointer", color: 'var(--text-muted)' }}>
                     <X size={20} />
                   </button>
                 </div>
 
-                <div style={{ marginBottom: 12 }}>
-                  <label className="label">Full Name</label>
+                <div style={{ marginBottom: 16 }}>
+                  <label style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>FULL NAME</label>
                   <input
                     className="input"
-                    placeholder="Enter driver's name"
+                    style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '12px', padding: '12px' }}
+                    placeholder="ENTER NAME"
                     value={driverForm.name}
                     onChange={(e) => setDriverForm({ ...driverForm, name: e.target.value })}
                   />
                 </div>
 
-                <div style={{ marginBottom: 12 }}>
-                  <label className="label">Username</label>
+                <div style={{ marginBottom: 16 }}>
+                  <label style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>ACCESS ID (USERNAME)</label>
                   <input
                     className="input"
-                    placeholder="Login username"
+                    style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '12px', padding: '12px' }}
+                    placeholder="e.g., DRIVER_ ALPHA"
                     value={driverForm.username}
                     onChange={(e) => setDriverForm({ ...driverForm, username: e.target.value })}
                   />
                 </div>
 
-                <div style={{ marginBottom: 12 }}>
-                  <label className="label">Password</label>
+                <div style={{ marginBottom: 24 }}>
+                  <label style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>ENCRYPTION KEY (PASSWORD)</label>
                   <input
                     className="input"
                     type="password"
-                    placeholder="Login password"
+                    style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '12px', padding: '12px' }}
+                    placeholder="********"
                     value={driverForm.password}
                     onChange={(e) => setDriverForm({ ...driverForm, password: e.target.value })}
                   />
                 </div>
 
-                <button onClick={handleCreateDriver} className="btn btn-primary btn-block" style={{ marginTop: 16 }}>
-                  Add Driver
+                <button onClick={handleCreateDriver} className="btn btn-primary" style={{ width: '100%', borderRadius: '12px' }}>
+                  ENROLL PERSONNEL
                 </button>
               </>
             )}
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }

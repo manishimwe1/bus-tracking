@@ -1,14 +1,27 @@
 import type { Metadata, Viewport } from "next";
 import Providers from "./providers";
 import "./globals.css";
+import { Outfit, Orbitron } from "next/font/google";
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  display: "swap",
+});
+
+const orbitron = Orbitron({
+  subsets: ["latin"],
+  variable: "--font-orbitron",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "SafariBus - Rwanda Bus Tracker",
-  description: "Track buses in real-time across Rwanda. See live locations, ETAs, and routes.",
+  title: "SafariBus | Futuristic Bus Tracking",
+  description: "Track buses in real-time across Rwanda with a high-end futuristic interface.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
-    statusBarStyle: "default",
+    statusBarStyle: "black-translucent",
     title: "SafariBus",
   },
 };
@@ -18,7 +31,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#10B981",
+  themeColor: "#020617",
 };
 
 export default function RootLayout({
@@ -27,18 +40,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${outfit.variable} ${orbitron.variable}`} suppressHydrationWarning>
       <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
         <link
           rel="stylesheet"
           href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         />
       </head>
-      <body suppressHydrationWarning>
+      <body suppressHydrationWarning style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
         <Providers>{children}</Providers>
       </body>
     </html>

@@ -3,7 +3,7 @@
 import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import Link from "next/link";
-import { Bus, MapPin, Clock, ChevronRight } from "lucide-react";
+import { Bus, MapPin, Clock, ChevronRight, Activity, Navigation } from "lucide-react";
 
 export default function HomePage() {
   const routes = useQuery(api.routes.list);
@@ -15,65 +15,71 @@ export default function HomePage() {
   };
 
   return (
-    <>
+    <div className="fade-in">
       {/* Header */}
-      <header className="header">
+      <header className="header glass-header">
         <div className="header-title">
-          <Bus size={22} className="header-logo" />
-          <span>SafariBus</span>
+          <Navigation size={24} className="text-primary" />
+          <span>SAFARIBUS</span>
         </div>
-        <Link href="/login" className="btn btn-secondary" style={{ padding: "8px 16px", minHeight: "auto", fontSize: "13px" }}>
-          Login
+        <Link href="/login" className="btn btn-secondary" style={{ padding: "6px 14px", minHeight: "36px", fontSize: "12px", borderRadius: "12px" }}>
+          PORTAL
         </Link>
       </header>
 
       <div className="page">
-        {/* Hero */}
-        <div style={{ marginBottom: 24 }}>
-          <h1 style={{ fontSize: 24, fontWeight: 800, marginBottom: 4 }}>
-            Track Your Bus
+        {/* Hero Section */}
+        <section style={{ marginBottom: 32, marginTop: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+             <Activity size={16} className="text-primary" />
+             <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--primary)', letterSpacing: '1px' }}>SYSTEM ONLINE</span>
+          </div>
+          <h1 style={{ fontFamily: 'var(--font-orbitron)', fontSize: 32, fontWeight: 800, marginBottom: 8, lineHeight: 1.1 }}>
+            NEURAL <span className="text-primary">TRANSIT</span>
           </h1>
-          <p style={{ color: "var(--text-muted)", fontSize: 15 }}>
-            See live bus locations and arrival times
+          <p style={{ color: "var(--text-muted)", fontSize: 16, fontWeight: 500 }}>
+            Real-time synchronization with Rwanda's bus network.
           </p>
-        </div>
+        </section>
 
-        {/* Quick stats */}
+        {/* Dynamic Stats Grid */}
         {activeTrips && (
-          <div style={{ display: "flex", gap: 12, marginBottom: 24 }}>
-            <div className="card" style={{ flex: 1, textAlign: "center" }}>
-              <div style={{ fontSize: 28, fontWeight: 800, color: "var(--primary)" }}>
-                {activeTrips.length}
+          <div style={{ display: "grid", gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 40 }}>
+            <div className="glass-card cyber-stat">
+              <span style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 4 }}>LIVE BUSES</span>
+              <div style={{ fontSize: 32, fontWeight: 800, color: "var(--primary)", fontFamily: 'var(--font-orbitron)' }}>
+                {activeTrips.length.toString().padStart(2, '0')}
               </div>
-              <div style={{ fontSize: 12, color: "var(--text-muted)" }}>Active Buses</div>
             </div>
-            <div className="card" style={{ flex: 1, textAlign: "center" }}>
-              <div style={{ fontSize: 28, fontWeight: 800, color: "var(--accent)" }}>
-                {routes?.length || 0}
+            <div className="glass-card cyber-stat">
+              <span style={{ fontSize: 10, fontWeight: 800, color: 'var(--text-muted)', marginBottom: 4 }}>ACTIVE ROUTES</span>
+              <div style={{ fontSize: 32, fontWeight: 800, color: "var(--accent)", fontFamily: 'var(--font-orbitron)' }}>
+                {(routes?.length || 0).toString().padStart(2, '0')}
               </div>
-              <div style={{ fontSize: 12, color: "var(--text-muted)" }}>Routes</div>
             </div>
           </div>
         )}
 
-        {/* Routes list */}
-        <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 12 }}>
-          Available Routes
-        </h2>
+        {/* Routes Selection */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 20 }}>
+          <h2 style={{ fontSize: 14, fontWeight: 800, color: 'var(--text-muted)', letterSpacing: '1px' }}>
+            SELECT CORRIDOR
+          </h2>
+        </div>
 
         {!routes ? (
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             {[1, 2, 3].map((i) => (
-              <div key={i} className="skeleton" style={{ height: 80 }} />
+              <div key={i} className="skeleton" style={{ height: 100, borderRadius: '16px' }} />
             ))}
           </div>
         ) : routes.length === 0 ? (
-          <div className="empty-state">
-            <MapPin size={48} style={{ margin: "0 auto 12px", opacity: 0.3 }} />
-            <p>No routes available yet</p>
+          <div style={{ textAlign: 'center', padding: '60px 20px', background: 'rgba(255,255,255,0.02)', borderRadius: '24px', border: '1px dashed var(--border)' }}>
+            <MapPin size={48} style={{ margin: "0 auto 16px", color: 'var(--text-muted)', opacity: 0.5 }} />
+            <p style={{ fontWeight: 600 }}>No neural links established</p>
           </div>
         ) : (
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {routes
               .filter((r) => r.isActive)
               .map((route) => {
@@ -83,43 +89,43 @@ export default function HomePage() {
                     key={route._id}
                     href={`/route/${route._id}`}
                     className="route-card"
+                    style={{ '--route-color': route.color || "#10B981" } as any}
                   >
-                    <div
-                      className="route-color-dot"
-                      style={{ backgroundColor: route.color || "#3B82F6" }}
-                    />
+                    <div className="route-color-dot" style={{ background: route.color || "#10B981" }} />
                     <div style={{ flex: 1 }}>
-                      <div style={{ fontWeight: 600, fontSize: 15, marginBottom: 2 }}>
+                      <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 4, letterSpacing: '-0.3px' }}>
                         {route.name}
                       </div>
-                      <div style={{ fontSize: 13, color: "var(--text-muted)", display: "flex", alignItems: "center", gap: 12 }}>
+                      <div style={{ fontSize: 12, color: "var(--text-muted)", display: "flex", alignItems: "center", gap: 12, fontWeight: 600 }}>
                         <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                          <MapPin size={12} />
-                          {route.stops.length} stops
+                          <MapPin size={12} className="text-primary" />
+                          {route.stops.length} STOPS
                         </span>
                         {busCount > 0 && (
-                          <span className="badge badge-active" style={{ fontSize: 11 }}>
-                            <span className="pulse-dot" style={{ width: 6, height: 6, borderRadius: "50%", background: "#059669", display: "inline-block" }} />
-                            {busCount} bus{busCount > 1 ? "es" : ""} active
+                          <span style={{ color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                            <span className="pulse-dot" style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--primary)", display: "inline-block" }} />
+                            {busCount} LIVE
                           </span>
                         )}
                       </div>
                     </div>
-                    <ChevronRight size={18} style={{ color: "var(--text-muted)" }} />
+                    <div style={{ background: 'rgba(255,255,255,0.05)', padding: 8, borderRadius: '12px' }}>
+                      <ChevronRight size={18} style={{ color: "var(--text-muted)" }} />
+                    </div>
                   </Link>
                 );
               })}
           </div>
         )}
 
-        {/* Footer info */}
-        <div style={{ marginTop: 32, textAlign: "center", color: "var(--text-muted)", fontSize: 12 }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}>
-            <Clock size={12} />
-            <span>Updates every 10 seconds</span>
+        {/* Footer Link */}
+        <div style={{ marginTop: 40, textAlign: "center", padding: '20px', borderTop: '1px solid var(--border)' }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, color: "var(--text-muted)", fontSize: 11, fontWeight: 600 }}>
+            <Clock size={12} className="text-accent" />
+            <span>LAST SYNC: JUST NOW</span>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
